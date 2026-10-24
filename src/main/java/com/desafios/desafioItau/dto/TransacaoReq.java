@@ -2,17 +2,18 @@ package com.desafios.desafioItau.dto;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 public class TransacaoReq {
 
-    @NotBlank(message = "O valor deve ser maior que 0")
+    @NotNull(message = "O valor deve ser maior que 0")
     @Min(value = 1, message = "O valor deve ser mairo que 0")
     private BigDecimal valor;
 
-    @NotBlank(message = "O hora não deve ser nula")
+    @NotNull(message = "O hora não deve ser nula")
     private OffsetDateTime dataHora;
 
 
