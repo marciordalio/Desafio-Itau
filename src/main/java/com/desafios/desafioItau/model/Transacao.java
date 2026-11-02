@@ -1,4 +1,4 @@
-package com.desafios.desafioItau;
+package com.desafios.desafioItau.model;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;

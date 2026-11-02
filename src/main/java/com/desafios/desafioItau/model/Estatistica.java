@@ -1,6 +1,6 @@
-package com.desafios.desafioItau.dto;
+package com.desafios.desafioItau.model;
 
-public class EstatisticaDTO {
+public class Estatistica {
 
     private long count;
     private Double sum;
@@ -8,10 +8,10 @@ public class EstatisticaDTO {
     private Double min;
     private Double max;
 
-    public EstatisticaDTO() {
+    public Estatistica() {
     }
 
-    public EstatisticaDTO(long count, Double sum, Double avg, Double min, Double max) {
+    public Estatistica(long count, Double sum, Double avg, Double min, Double max) {
         this.count = count;
         this.sum = sum;
         this.avg = avg;

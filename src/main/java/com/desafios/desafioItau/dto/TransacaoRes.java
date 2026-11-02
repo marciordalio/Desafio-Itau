@@ -8,6 +8,9 @@ public class TransacaoRes {
     private BigDecimal valor;
     private OffsetDateTime dataHora;
 
+    public TransacaoRes() {
+    }
+
     public TransacaoRes(BigDecimal valor, OffsetDateTime dataHora) {
         this.valor = valor;
         this.dataHora = dataHora;

@@ -1,4 +1,4 @@
-package com.desafios.desafioItau.controller;
+package com.desafios.desafioItau;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,7 +10,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestControllerAdvice
-public class ExcptionHandler {
+public class ExceptionGlobalHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handle (MethodArgumentNotValidException exception){

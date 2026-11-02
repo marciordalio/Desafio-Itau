@@ -6,10 +6,7 @@ import com.desafios.desafioItau.service.TransacaoService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/transacao")
@@ -37,13 +34,18 @@ public class TransacoesController {
 
         }catch (IllegalArgumentException illegalArgumentException){
             return ResponseEntity
-                    .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                    .status(HttpStatus.UNPROCESSABLE_CONTENT)
                     .body(illegalArgumentException.getMessage());
         } catch (Exception exception) {
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)
                     .body(exception.getMessage());
         }
+    }
 
+    @DeleteMapping
+    public ResponseEntity deletarTodasTransacoes(){
+        transacaoRepository.deletarTodasTransacoes();
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 }
