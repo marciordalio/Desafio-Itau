@@ -8,6 +8,7 @@ import com.desafios.desafioItau.repository.TransacaoRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.math.MathContext;
 import java.math.RoundingMode;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -47,24 +48,24 @@ public class TransacaoService {
         List<TransacaoRes> listTransacoesRes = transacaoRepository.listarTransacoes();
         EstatiscaRes estatiscaRes = new EstatiscaRes();
 
-        if (listTransacoesRes.isEmpty()){
-            return new EstatiscaRes(0,0.0,0.0,0.0,0.0);
-        }
-
         final var filtradas = listTransacoesRes
                 .stream()
                 .filter(x-> !x.getDataHora().isBefore(horaAtual))
                 .map(TransacaoRes::getValor)
                 .toList();
 
-        final var soma = filtradas.stream().reduce(BigDecimal.ZERO, (a,b) -> a.add(b)); //a acumulador 0 + 10 = 10 + 20 = 30
-        final var avg =  filtradas.isEmpty()? BigDecimal.ZERO: soma.divide(BigDecimal.valueOf(filtradas.size()),2, RoundingMode.HALF_UP);
+        if (filtradas.isEmpty()){
+            return new EstatiscaRes(0,0.0,0.0,0.0,0.0);
+        }
 
-        estatiscaRes.setCount(filtradas.size());
-        estatiscaRes.setSum(soma.doubleValue());
-        estatiscaRes.setAvg(avg.doubleValue());
-        estatiscaRes.setMin(Collections.min(filtradas).doubleValue());
-        estatiscaRes.setMax(Collections.max(filtradas).doubleValue());
+            final var soma = filtradas.stream().reduce(BigDecimal.ZERO, (a, b) -> a.add(b)); //a acumulador 0 + 10 = 10 + 20 = 30
+            final var avg = soma.divide(BigDecimal.valueOf(filtradas.size()), MathContext.DECIMAL128);
+            estatiscaRes.setCount(filtradas.size());
+            estatiscaRes.setSum(soma.doubleValue());
+            estatiscaRes.setAvg(avg.doubleValue());
+            estatiscaRes.setMin(Collections.min(filtradas).doubleValue());
+            estatiscaRes.setMax(Collections.max(filtradas).doubleValue());
+
 
         return estatiscaRes;
     }

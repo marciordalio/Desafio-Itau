@@ -1,7 +1,5 @@
 package com.desafios.desafioItau.mapper;
-
 import com.desafios.desafioItau.dto.EstatiscaRes;
-
 import java.util.List;
 
 public class EstatisticaMapper {
