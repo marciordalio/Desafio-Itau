@@ -3,7 +3,9 @@ package com.desafios.desafioItau.controller;
 import com.desafios.desafioItau.EstatisticaProperties;
 import com.desafios.desafioItau.dto.EstatiscaRes;
 import com.desafios.desafioItau.service.TransacaoService;
-import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.time.OffsetDateTime;
-
 
 @RestController
 @RequestMapping("/estatistica")
@@ -26,8 +27,16 @@ public class EstatisticaController {
         this.transacaoService = transacaoService;
     }
 
+    private static final Logger log  = LoggerFactory.getLogger(EstatisticaController.class);
+
+    @Value("${estatistica.segundos}")
+    private int segundos;
+
     @GetMapping
     public ResponseEntity<EstatiscaRes> listarEstatistica (){
+
+        log.info("Calculando as transações dos últimos " + segundos + " segundos");
+
         final var horaAtual = OffsetDateTime
                 .now()
                 .minusSeconds(estatisticaProperties.segundos());

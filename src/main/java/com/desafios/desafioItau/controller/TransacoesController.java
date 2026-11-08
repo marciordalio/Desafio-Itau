@@ -1,20 +1,21 @@
 package com.desafios.desafioItau.controller;
-
 import com.desafios.desafioItau.dto.TransacaoReq;
 import com.desafios.desafioItau.repository.TransacaoRepository;
 import com.desafios.desafioItau.service.TransacaoService;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/transacao")
+@RequestMapping("www.localhost/transacao")
 public class TransacoesController {
-
 
     private TransacaoService transacaoService;
     private TransacaoRepository transacaoRepository;
+    private static final Logger log = LoggerFactory.getLogger(TransacoesController.class);
 
     public TransacoesController(TransacaoService transacaoService, TransacaoRepository transacaoRepository) {
         this.transacaoService = transacaoService;
@@ -23,6 +24,7 @@ public class TransacoesController {
 
     @PostMapping
     public ResponseEntity<String> adicionar(@Valid @RequestBody TransacaoReq req){
+        log.info("Enviando requisição");
 
         try {
 
@@ -33,10 +35,12 @@ public class TransacoesController {
                     .body("Adicionado Com sucesso!");
 
         }catch (IllegalArgumentException illegalArgumentException){
+            log.error("Transação rejeitada: {}", illegalArgumentException.getMessage());
             return ResponseEntity
                     .status(HttpStatus.UNPROCESSABLE_CONTENT)
                     .body(illegalArgumentException.getMessage());
         } catch (Exception exception) {
+            log.error("Erro no servidor");
             return ResponseEntity
                     .status(HttpStatus.BAD_REQUEST)
                     .body(exception.getMessage());
@@ -45,6 +49,7 @@ public class TransacoesController {
 
     @DeleteMapping
     public ResponseEntity deletarTodasTransacoes(){
+        log.info("Deletando treansações ");
         transacaoRepository.deletarTodasTransacoes();
         return ResponseEntity.status(HttpStatus.OK).build();
     }
