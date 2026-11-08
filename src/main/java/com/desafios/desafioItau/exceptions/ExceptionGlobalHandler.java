@@ -1,4 +1,4 @@
-package com.desafios.desafioItau;
+package com.desafios.desafioItau.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

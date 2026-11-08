@@ -1,11 +1,22 @@
 package com.desafios.desafioItau.dto;
 
+import jakarta.validation.constraints.PositiveOrZero;
+
 public class EstatisticaReq {
 
+    @PositiveOrZero(message = "count não pode ser negativo")
     private long count;
+
+    @PositiveOrZero(message = "sum não pode ser negativo")
     private Double sum;
+
+    @PositiveOrZero(message = "avg não pode ser negativo")
     private Double avg;
+
+    @PositiveOrZero(message = "min não pode ser negativo")
     private Double min;
+
+    @PositiveOrZero(message = "double não pode ser negativo")
     private Double max;
 
     public EstatisticaReq() {
