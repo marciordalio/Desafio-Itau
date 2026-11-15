@@ -1,6 +1,7 @@
 package com.desafios.desafioItau.controller;
 
 import com.desafios.desafioItau.EstatisticaProperties;
+import com.desafios.desafioItau.docs.EstatisticaControllerDocs;
 import com.desafios.desafioItau.dto.EstatiscaRes;
 import com.desafios.desafioItau.service.TransacaoService;
 import org.slf4j.Logger;
@@ -16,7 +17,7 @@ import java.time.OffsetDateTime;
 
 @RestController
 @RequestMapping("/estatistica")
-public class EstatisticaController {
+public class EstatisticaController implements EstatisticaControllerDocs {
 
 
     private EstatisticaProperties estatisticaProperties;
@@ -33,7 +34,7 @@ public class EstatisticaController {
     private int segundos;
 
     @GetMapping
-    public ResponseEntity<EstatiscaRes> listarEstatistica (){
+    public ResponseEntity<EstatiscaRes> obterEstatisticas (){
 
         log.info("Calculando as transações dos últimos " + segundos + " segundos");
 

@@ -21,6 +21,8 @@ public class TransacaoService {
     private TransacaoRepository transacaoRepository;
     EstatisticaProperties estatisticaProperties;
     private static final Logger log = LoggerFactory.getLogger(TransacaoService.class);
+    private long inicio;
+    private long fim;
 
     public TransacaoService(TransacaoRepository transacaoRepository, EstatisticaProperties estatisticaProperties) {
         this.transacaoRepository = transacaoRepository;
@@ -39,7 +41,9 @@ public class TransacaoService {
         transacaoRepository.deletarTodasTransacoes();
     }
 
+
     public EstatiscaRes gerarEstasticas(OffsetDateTime horaAtual){
+
 
         List<TransacaoRes> listTransacoesRes = transacaoRepository.listarTransacoes();
         EstatiscaRes estatiscaRes = new EstatiscaRes();
@@ -55,6 +59,7 @@ public class TransacaoService {
         }
         log.warn("Gerando estatísticas com {} transações", filtradas.size());
 
+        inicio = System.nanoTime();
             final var soma = filtradas.stream().reduce(BigDecimal.ZERO, (a, b) -> a.add(b)); //a acumulador 0 + 10 = 10 + 20 = 30
             final var avg = soma.divide(BigDecimal.valueOf(filtradas.size()), MathContext.DECIMAL128);
             estatiscaRes.setCount(filtradas.size());
@@ -62,9 +67,13 @@ public class TransacaoService {
             estatiscaRes.setAvg(avg.doubleValue());
             estatiscaRes.setMin(Collections.min(filtradas).doubleValue());
             estatiscaRes.setMax(Collections.max(filtradas).doubleValue());
+        fim = System.nanoTime();
 
+        log.info("Estatísticas de {} transações calculadas em {} ms", filtradas.size(), fim - inicio/ 1_000_000.0);
         return estatiscaRes;
+
     }
+
 
 
 }
