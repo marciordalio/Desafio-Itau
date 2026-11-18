@@ -14,13 +14,13 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping(value = "/transacao",
 produces = MediaType.APPLICATION_JSON_VALUE)
-public class TransacoesController implements TransacoesControllerDocs {
+public class TransacaoController implements TransacoesControllerDocs {
 
     private TransacaoService transacaoService;
     private TransacaoRepository transacaoRepository;
-    private static final Logger log = LoggerFactory.getLogger(TransacoesController.class);
+    private static final Logger log = LoggerFactory.getLogger(TransacaoController.class);
 
-    public TransacoesController(TransacaoService transacaoService, TransacaoRepository transacaoRepository) {
+    public TransacaoController(TransacaoService transacaoService, TransacaoRepository transacaoRepository) {
         this.transacaoService = transacaoService;
         this.transacaoRepository = transacaoRepository;
     }
