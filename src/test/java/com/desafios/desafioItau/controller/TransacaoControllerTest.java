@@ -13,13 +13,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-// errado
-// certo
-
-//import org.junit.jupiter.api.MediaType;
 
 @WebMvcTest(TransacaoController.class)
 public class TransacaoControllerTest {
@@ -75,7 +72,15 @@ public class TransacaoControllerTest {
         verify(transacaoService).adicionarTransacao(any(TransacaoReq.class));
     }
 
+    @Test
+    void deletarTodasTransacoes() throws Exception {
+        doNothing().when(transacaoService).deletarTodasTransacoes();
 
+        mockMvc.perform(delete("/transacao"))
+                .andExpect(status().isOk());
+
+        verify(transacaoService).deletarTodasTransacoes();
+    }
 
 
 }

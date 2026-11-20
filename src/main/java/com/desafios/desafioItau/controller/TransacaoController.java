@@ -17,12 +17,10 @@ produces = MediaType.APPLICATION_JSON_VALUE)
 public class TransacaoController implements TransacoesControllerDocs {
 
     private TransacaoService transacaoService;
-    private TransacaoRepository transacaoRepository;
     private static final Logger log = LoggerFactory.getLogger(TransacaoController.class);
 
-    public TransacaoController(TransacaoService transacaoService, TransacaoRepository transacaoRepository) {
+    public TransacaoController(TransacaoService transacaoService) {
         this.transacaoService = transacaoService;
-        this.transacaoRepository = transacaoRepository;
     }
 
     @PostMapping
@@ -52,7 +50,7 @@ public class TransacaoController implements TransacoesControllerDocs {
     @DeleteMapping
     public ResponseEntity<Void> deletarTodasTransacoes(){
         log.info("Deletando treansações ");
-        transacaoRepository.deletarTodasTransacoes();
+        transacaoService.deletarTodasTransacoes();
         return ResponseEntity.status(HttpStatus.OK).build();
     }
 }
